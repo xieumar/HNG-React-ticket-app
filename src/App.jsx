@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Outlet } from 'react-router-dom';
+import { Outlet, useLocation } from 'react-router-dom'; // Import useLocation
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import DecorativeCircles from './components/DecorativeCircles';
@@ -16,6 +16,8 @@ function App() {
 
   const [editingTicket, setEditingTicket] = useState(null);
   const [confirmationModal, setConfirmationModal] = useState(null);
+  const location = useLocation(); // Get current location
+  const isLandingPage = location.pathname === '/';
 
   const showConfirmation = (options) => {
     return new Promise((resolve) => {
@@ -48,7 +50,7 @@ function App() {
     <div className="flex flex-col min-h-screen">
       <div className="mx-auto w-full flex flex-col min-h-screen">
         <Navbar />
-        <main className="flex-grow w-[100vw] max-w-[1440px] overflow-x-hidden">
+        <main className={`flex-grow w-[100vw] max-w-[1440px] overflow-x-hidden ${isLandingPage ? 'pt-0' : 'pt-16'}`}>
           <Outlet context={{ tickets, handleSubmit, handleEdit, handleDelete, handleToggleStatus, showConfirmation }} />
         </main>
         <Footer />
